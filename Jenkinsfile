@@ -29,9 +29,18 @@ pipeline {
                 )
             }
         }
-
+        
         stage('Local Deployment') {
-            // steps not shown in the image
+            steps {
+                sh 'java -jar target/hello-demo-*.jar > /dev/null &'
+            }
+        }
+        
+        stage('Integration Testing') {
+            steps {
+                sh 'sleep 5'
+                sh 'curl -s http://localhost:6767/hello'
+            }
         }
     }
 }
