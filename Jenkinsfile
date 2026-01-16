@@ -1,9 +1,16 @@
-/****** BRANCH - main ******/
+/****** BRANCH - test ******/
 
 pipeline {
     agent any
 
     stages {
+
+        stage('Maven Version') {
+            steps {
+                sh 'echo Print Maven Version'
+                sh 'mvn --version'
+            }
+        }
 
         stage('Build') {
             steps {
@@ -23,29 +30,8 @@ pipeline {
             }
         }
 
-        stage('Containerization') {
-            steps {
-                sh 'echo Docker Build Image...'
-                sh 'echo Docker Tag Image...'
-                sh 'echo Docker Push Image......'
-            }
+        stage('Local Deployment') {
+            // steps not shown in the image
         }
-
-        stage('Kubernetes Deployment') {
-            steps {
-                sh 'echo Deploy to Kubernetes using ArgoCD'
-            }
-        }
-
-        stage('Integration Testing') {
-            steps {
-                sh 'sleep 10s'
-                sh 'echo Testing using CURL commands.......'
-            }
-        }
-    }
-
-    tools {
-        maven 'M398'
     }
 }
